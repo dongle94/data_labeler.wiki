@@ -39,12 +39,12 @@
 - DATABASE NAME: ANNODATA
 - DATASET
 
-| 컬럼명      | 데이터 타입          | 기본 값  |
-|------------|-------------------|---------|
-| dataset_id | int               |AUTO INCR|
-| name       | string(varchar)   |NOT NULL |
-| data_type  | int               |0        |
-| data_desc  | string(varchar)   |NULL     |
+  | 컬럼명      | 데이터 타입          | 기본 값  |
+  |------------|-------------------|---------|
+  | dataset_id | int               |AUTO INCR|
+  | name       | string(varchar)   |NOT NULL |
+  | data_type  | int               |0        |
+  | data_desc  | string(varchar)   |NULL     |
 
 
 ## Etc.
