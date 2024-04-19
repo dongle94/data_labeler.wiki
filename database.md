@@ -38,12 +38,13 @@
 ## Components
 - DATABASE NAME: ANNODATA
 - DATASET
-| 컬럼명  | 
-|-------|
-| dataset_id |
-| name |
-| data_type |
-| data_desc |
+
+| 컬럼명      | 데이터 타입 |
+|------------|----------|
+| dataset_id | int      |
+| name       | string   |
+| data_type  | int      |
+| data_desc  | string   |
 
 
 ## Etc.
