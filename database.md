@@ -1,0 +1,47 @@
+## Introduction
+- MariaDB 10.11
+
+## 네이밍 규칙
+- 데이터베이스 스키마
+  - 영어 대문자로 작성
+  - Alias 와 동일하게 작성하되 8자리를 넘기지 않는다.
+    - `ex: BANKDB, AIDS`
+- 테이블
+  - 테이블 명은 대문자로 작성
+  - 최대 3단어까지의 조합으로 구성
+  - 단어와 단어 사이에는 '_'(언더스코어)를 사용
+  - 한 단어는 최대 8자리까지 사용
+  - 시스템 구분 + 모듈 구분 으로 네이밍
+    - 예: 강의 관리 테이블: MASTER_CLASS
+- 컬럼 명
+  - 논리명으로 명사 및 명사+형용사 정도만 사용
+  - 최대 12자 이내 권장
+  - 단어 사이는 '_' 사용
+  - 한 단어는 8자 이내 권장
+  - 컬럼 명은 약어의 조합으로 구성
+  - 테이블과 비슷하게 컬럼의 속성을 알려주는 접미사를 붙여 사용
+    - 예: _CD -> CODE, _NM -> NAME, _NO - NAME, _ID -> ID, _DT -> DATE, _YMD -> YYYYMMDD, _ST -> STATE, _FL -> FLAG, _ORD -> ORDER, _CNT -> COUNT, _AMT -> AMOUNT
+  - 순서는 일반적으로 의미는 없으나 관리를 위해 Primary Key가 우선
+  - 그 뒤에 NOT NULL 컬럼이 우선
+  - NULL 컬럼의 경우 Fixed Length 컬럼이 우선
+- Primary Key Name
+  - 테이블 이름 뒤에 '_id'를 붙여 작성
+- Foreign Key
+  - 참조된 테이블 이름과 필드의 조합으로 작성
+- Column
+  - 데이터 타입을 이름에 넣지 않는다.
+  - 단어의 조합으로 구성하되 단어 사이는 '_'로 구분한다.
+- Common
+  - 단수형으로 작성한다. 복수형은 혼동의 위험성이 많다.
+
+
+## Components
+- DATABASE NAME: ANNODATA
+- DATASET
+|        컬럼1        |
+|====================|
+| 데이터1   |
+
+
+## Etc.
+- 네이밍 참고: https://12bme.tistory.com/246, https://bestinu.tistory.com/62
