@@ -38,14 +38,23 @@
 ## Components
 - DATABASE NAME: ANNODATA
 - DATASET
-
-  | 컬럼명      | 데이터 타입          | 기본 값  |
+  | 컬럼명      | 데이터 타입          | 기본 값  | 설명 |
   |------------|-------------------|---------|
   | dataset_id | int               |AUTO INCR|
   | name       | string(varchar)   |NOT NULL |
   | data_type  | int               |0        |
   | data_desc  | string(varchar)   |NULL     |
 
+- DATA_LABEL_FIELD
+  |  컬럼명         | 데이터 타입          | 기본 값  |
+  |----------------|-------------------|---------|
+  | data_label_id  | int               |AUTO INCR|
+  | name           | string(varchar)   |NOT NULL |
+  | dataset_id     | int               |FK       | 
+  | field_type     | string(varchar)   |NOT_NULL | 
+  | duplicatable   | bool              |0        |
+  | detail         | string(varchar)   |NOT NULL |
+  | priority       | int               |-1       |
 
 ## Etc.
 - 네이밍 참고: https://12bme.tistory.com/246, https://bestinu.tistory.com/62
