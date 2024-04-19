@@ -38,9 +38,9 @@
 ## Components
 - DATABASE NAME: ANNODATA
 - DATASET
-|        컬럼1        |
-|====================|
-| 데이터1   |
+||  컬럼1   ||
+|-----------|
+| 데이터1    |
 
 
 ## Etc.
