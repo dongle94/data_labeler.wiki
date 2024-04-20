@@ -55,6 +55,3 @@
   | duplicatable   | bool              |0        |
   | detail         | string(varchar)   |NOT NULL |
   | priority       | int               |-1       |
-
-## Etc.
-- 네이밍 참고: https://12bme.tistory.com/246, https://bestinu.tistory.com/62
