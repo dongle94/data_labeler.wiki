@@ -54,10 +54,28 @@
   | subject        | int               |0        |0: 박스 별, 1: 이미지 별| 
   | type           | int               |0        |0: 박스형(Object-detection), 1:문자형(String-Caption) 2: 정수형(classification)|
   | duplicatable   | bool              |0        |라벨을 중복으로 가질 수 있는 여부 0: False, 1: True, type이 1이면 무조건 불가(0)|
-  | detail         | string(varchar)   |NOT NULL |박스형, 정수형에 대한 클래스 정보가 적힘. 예시: "{0:person, 1:dog, 2:cat}"|
+  | detail         | string(varchar)   |NOT NULL |박스형, 정수형에 대한 클래스 정보가 적힘. 예시: `{0:person, 1:dog, 2:cat}`|
 
 - IMAGE_DATA
-
+  |  컬럼명         | 데이터 타입          | 기본 값  | 설명 |
+  |----------------|-------------------|---------|-----|
+  | image_data_id  | int               |AUTO INCR|이미지 데이터 인덱스|
+  | dataset_id     | int               |FK       |어떤 데이터 셋인지 FK|
+  | filename       | string(varchar)   |NOT_NULL |import 당시에 해당 파일의 basename 저장| 
+  | image_url      | string(varchar)   |NOT_NULL |AWS S3 혹은 seaweedfs 등의 서버에 저장된 경로, url 자체로 가져올수 있는 permenant 한 경로|
+  | label          | string(varchar)   |NULL     |레이블 정보를 전부 JSON 형태(dict)로 저장: 이미지 별 레이블 / 박스 레이블 / 박스 별 레이블| 
+  - 라벨 예시 
+    ```
+    {
+      'image_field0': 0(정수형),
+      'image_field1': "이미지 설명'(스트링),
+      'box0': {
+        'coord': [0.1, 0.2, 0.6, 0.7],
+    	'box_field0': "박스0 설명"(스트링),
+        'box_field1': [0, 2](정수형-중복)
+      }
+    }
+    ```
 
 - LABEL_DATA
   | priority       | int               |-1       |
