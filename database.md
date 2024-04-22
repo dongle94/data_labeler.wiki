@@ -40,10 +40,10 @@
 - DATASET
   | 컬럼명      | 데이터 타입          | 기본 값  | 설명 |
   |------------|-------------------|---------|-----|
-  | dataset_id | int               |AUTO INCR|     |
-  | name       | string(varchar)   |NOT NULL |     |
-  | data_type  | int               |0        |     |
-  | data_desc  | string(varchar)   |NULL     |     |
+  | dataset_id | int               |AUTO INCR|데이터셋 PK|
+  | name       | string(varchar)   |NOT NULL |데이터셋 이름|
+  | data_type  | int               |0        |0: 이미지 데이터, 1: 통계 데이터(비 이미지)|
+  | data_desc  | string(varchar)   |NULL     |데이터 셋 설명|
 
 - DATA_LABEL_FIELD
   |  컬럼명         | 데이터 타입          | 기본 값  |
