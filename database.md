@@ -45,13 +45,19 @@
   | data_type  | int               |0        |0: 이미지 데이터, 1: 통계 데이터(비 이미지)|
   | data_desc  | string(varchar)   |NULL     |데이터 셋 설명|
 
-- DATA_LABEL_FIELD
-  |  컬럼명         | 데이터 타입          | 기본 값  |
-  |----------------|-------------------|---------|
-  | data_label_id  | int               |AUTO INCR|
-  | name           | string(varchar)   |NOT NULL |
-  | dataset_id     | int               |FK       | 
-  | field_type     | string(varchar)   |NOT_NULL | 
-  | duplicatable   | bool              |0        |
-  | detail         | string(varchar)   |NOT NULL |
+- LABEL_FIELD
+  |  컬럼명         | 데이터 타입          | 기본 값  | 설명 |
+  |----------------|-------------------|---------|-----|
+  | data_label_id  | int               |AUTO INCR|라벨 필드 PK| 
+  | name           | string(varchar)   |NOT NULL |라벨 필드 이름|
+  | dataset_id     | int               |FK       |어떤 데이터 셋인지 FK|
+  | subject        | int               |0        |0: 박스 별, 1: 이미지 별| 
+  | type           | int               |0        |0: 박스형(Object-detection), 1:문자형(String-Caption) 2: 정수형(classification)|
+  | duplicatable   | bool              |0        |라벨을 중복으로 가질 수 있는 여부 0: False, 1: True, type이 1이면 무조건 불가(0)|
+  | detail         | string(varchar)   |NOT NULL |박스형, 정수형에 대한 클래스 정보가 적힘. 예시: "{0:person, 1:dog, 2:cat}"|
+
+- IMAGE_DATA
+
+
+- LABEL_DATA
   | priority       | int               |-1       |
