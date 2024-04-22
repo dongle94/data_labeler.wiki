@@ -61,8 +61,10 @@
   |----------------|-------------------|---------|-----|
   | image_data_id  | int               |AUTO INCR|이미지 데이터 인덱스|
   | dataset_id     | int               |FK       |어떤 데이터 셋인지 FK|
-  | filename       | string(varchar)   |NOT_NULL |import 당시에 해당 파일의 basename 저장| 
-  | image_url      | string(varchar)   |NOT_NULL |AWS S3 혹은 seaweedfs 등의 서버에 저장된 경로, url 자체로 가져올수 있는 permenant 한 경로|
+  | filename       | string(varchar)   |NOT NULL |import 당시에 해당 파일의 basename 저장| 
+  | image_url      | string(varchar)   |NOT NULL |AWS S3 혹은 seaweedfs 등의 서버에 저장된 경로, url 자체로 가져올수 있는 permenant 한 경로|
+  | width          | int               |NOT NULL |이미지 너비|
+  | height         | int               |NOT NULL |이미지 높이|
   | label          | string(varchar)   |NULL     |레이블 정보를 전부 JSON 형태(dict)로 저장: 이미지 별 레이블 / 박스 레이블 / 박스 별 레이블| 
   - 라벨 예시 
     ```
@@ -77,5 +79,15 @@
     }
     ```
 
-- LABEL_DATA
-  | priority       | int               |-1       |
+## Detail for data label
+- 이미지 별
+  - 커스텀 캡션(caption): 이미지에 대한 문자열 설명
+  - 커스텀 분류 필드("필드명"): 정수형, 0 부터 시작하는 해당 클래스 정수
+    - 중복이 가능하다면 리스트로 제공
+- 박스 별
+  - 박스좌표(coord): 상대좌표 방식으로 xyxy(좌상단-우하단)
+  - 클래스(cls): 정수형
+  - 우선순위(priority): 데이터 라벨러 도구에 그려질 순서, 0부터 시작
+  - 커스텀 캡션(caption): 이미지 중 해당 바운딩 박스에 대한 문자열 설명
+  - 커스텀 분류 필드("필드명"): 정수형, 0 부터 시작하는 해당 클래스 정수
+    - 중복이 가능하다면 리스트로 제공
