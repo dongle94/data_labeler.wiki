@@ -24,5 +24,8 @@
   - 현재 라벨 삭제 - (7)
 </details> 
 
-- 스테이터스 바: 위젯 추가 불가
- 
+<details>
+<summary>스테이터스 바</summary>
+
+- 위젯 추가 불가
+</details> 
