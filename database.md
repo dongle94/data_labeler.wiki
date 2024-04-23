@@ -38,7 +38,7 @@
 ## Components
 - DATABASE NAME: ANNODATA
 - DATASET
-  | 컬럼명      | 데이터 타입          | 기본 값  | 설명 |
+  | 컬럼명      | 데이터 타입        | 기본 값  | 설명 |
   |------------|-------------------|---------|-----|
   | dataset_id | int               |AUTO INCR|데이터셋 PK|
   | name       | string(varchar)   |NOT NULL |데이터셋 이름|
@@ -46,7 +46,7 @@
   | data_desc  | string(varchar)   |NULL     |데이터 셋 설명|
 
 - LABEL_FIELD
-  |  컬럼명         | 데이터 타입          | 기본 값  | 설명 |
+  |  컬럼명         | 데이터 타입        | 기본 값  | 설명 |
   |----------------|-------------------|---------|-----|
   | data_label_id  | int               |AUTO INCR|라벨 필드 PK| 
   | name           | string(varchar)   |NOT NULL |라벨 필드 이름|
@@ -57,7 +57,7 @@
   | detail         | string(varchar)   |NOT NULL |박스형, 정수형에 대한 클래스 정보가 적힘. 예시: `{0:person, 1:dog, 2:cat}`|
 
 - IMAGE_DATA
-  |  컬럼명         | 데이터 타입          | 기본 값  | 설명 |
+  |  컬럼명         | 데이터 타입        | 기본 값  | 설명 |
   |----------------|-------------------|---------|-----|
   | image_data_id  | int               |AUTO INCR|이미지 데이터 인덱스|
   | dataset_id     | int               |FK       |어떤 데이터 셋인지 FK|
@@ -66,20 +66,32 @@
   | width          | int               |NOT NULL |이미지 너비|
   | height         | int               |NOT NULL |이미지 높이|
   | label          | string(varchar)   |NULL     |레이블 정보를 전부 JSON 형태(dict)로 저장: 이미지 별 레이블 / 박스 레이블 / 박스 별 레이블| 
-  - 라벨 예시 
-    ```
-    {
-      'image_field0': 0(정수형),
-      'image_field1': "이미지 설명'(스트링),
-      'box0': {
-        'coord': [0.1, 0.2, 0.6, 0.7],
-        'cls': 2(정수),
-        'priority': 1(정수), 
-    	'box_field0': "박스0 설명"(스트링),
-        'box_field1': [0, 2](정수형-중복)
-      }
+
+- LABEL_DATA
+  |  컬럼명         | 데이터 타입        | 기본 값  | 설명 |
+  |----------------|-------------------|---------|-----|
+  | label_data_id  | int               |AUTO INCR|라벨데이터 인덱스|
+  | image_data_id  | int               |FK       |어떤 이미지인지 FK|
+  | label_field_id | int               |FK       |어떤 라벨 필드 인지 FK, 이를 통해 필드의 이름과 유형을 가져올 수 있음|
+  | is_box         | bool              |0        | 0: False, 1: True, 박스 별-박스형 만 1의 값을 가짐|
+  | coord          | string(varchar)   |NULL     |박스 별 - 박스 형 만 해당 값을 가짐|
+  | cls            | int               |NULL     |이미지 별 - 정수 형, 박스 별 - 박스 형, 정수 형 만 해당 값을 가짐|
+  | caption        | string(varchar)   |NULL     |이미지 별- 문자 형, 박스 별 - 문자 형 만 해당 값을 가짐|
+ 
+- 라벨 예시 
+  ```
+  {
+    'image_field0': 0(정수형),
+    'image_field1': "이미지 설명'(스트링),
+    'box0': {
+      'coord': [0.1, 0.2, 0.6, 0.7],
+      'cls': 2(정수),
+      'priority': 1(정수), 
+      'box_field0': "박스0 설명"(스트링),
+      'box_field1': [0, 2](정수형-중복)
     }
-    ```
+  }
+  ```
 
 ## Detail for data label
 - 이미지 별
