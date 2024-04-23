@@ -1,7 +1,7 @@
 
 ## 기본 화면
 <details>
-<summary>- 메뉴바</summary>
+<summary>메뉴바</summary>
 
 - 파일(File): 나가기
 - 데이터(Data)
@@ -12,8 +12,7 @@
 </details> 
 
 <details>
-<summary>- 헤더</summary>
-
+<summary>헤더</summary>
 - 데이터 관련
   - 데이터 셋 생성 - (1)
   - 업로드 디렉토리 - (2)
