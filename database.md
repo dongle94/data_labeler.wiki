@@ -38,45 +38,44 @@
 ## Components
 - DATABASE NAME: ANNODATA
 - dataset
-  | 컬럼명      | 데이터 타입        | 기본 값  | 설명 |
-  |------------|-------------------|---------|-----|
-  | dataset_id | int               |AUTO INCR|데이터셋 PK|
-  | name       | string(varchar)   |NOT NULL |데이터셋 이름|
-  | data_type  | int               |0        |0: 이미지 데이터, 1: 통계 데이터(비 이미지)|
-  | data_desc  | string(varchar)   |NULL     |데이터 셋 설명|
+  | 컬럼명      | 데이터 타입        | 크기 | 기본 값  | 설명 |
+  |------------|-------------------|----|---------|-----|
+  | dataset_id | int               |    |AUTO INCR|데이터셋 PK|
+  | name       | string(varchar)   | 50 |NOT NULL |데이터셋 이름|
+  | data_type  | int               |    |0        |0: 이미지 데이터, 1: 통계 데이터(비 이미지)|
+  | data_desc  | string(varchar)   |1000|NULL     |데이터 셋 설명|
 
 - label_field
-  |  컬럼명         | 데이터 타입        | 기본 값  | 설명 |
-  |----------------|-------------------|---------|-----|
-  | data_label_id  | int               |AUTO INCR|라벨 필드 PK| 
-  | name           | string(varchar)   |NOT NULL |라벨 필드 이름|
-  | dataset_id     | int               |FK       |어떤 데이터 셋인지 FK|
-  | subject        | int               |0        |0: 박스 별, 1: 이미지 별| 
-  | type           | int               |0        |0: 박스형(Object-detection), 1:문자형(String-Caption) 2: 정수형(classification)|
-  | duplicatable   | bool              |0        |라벨을 중복으로 가질 수 있는 여부 0: False, 1: True, type이 1이면 무조건 불가(0)|
-  | detail         | string(varchar)   |NOT NULL |박스형, 정수형에 대한 클래스 정보가 적힘. 예시: `{0:person, 1:dog, 2:cat}`|
+  |  컬럼명         | 데이터 타입        | 크기 | 기본 값  | 설명 |
+  |----------------|-------------------|----|---------|-----|
+  | data_label_id  | int               |    |AUTO INCR|라벨 필드 PK| 
+  | name           | string(varchar)   |50  |NOT NULL |라벨 필드 이름|
+  | dataset_id     | int               |    |FK       |어떤 데이터 셋인지 FK|
+  | subject        | int               |    |0        |0: 박스 별, 1: 이미지 별| 
+  | type           | int               |    |0        |0: 박스형(Object-detection), 1:문자형(String-Caption) 2: 정수형(classification)|
+  | duplicatable   | bool              |    |0        |라벨을 중복으로 가질 수 있는 여부 0: False, 1: True, type이 1이면 무조건 불가(0)|
+  | detail         | string(varchar)   |400 |NOT NULL |박스형, 정수형에 대한 클래스 정보가 적힘. 예시: `{0:person, 1:dog, 2:cat}`|
 
 - image_data
-  |  컬럼명         | 데이터 타입        | 기본 값  | 설명 |
-  |----------------|-------------------|---------|-----|
-  | image_data_id  | int               |AUTO INCR|이미지 데이터 인덱스|
-  | dataset_id     | int               |FK       |어떤 데이터 셋인지 FK|
-  | filename       | string(varchar)   |NOT NULL |import 당시에 해당 파일의 basename 저장| 
-  | image_url      | string(varchar)   |NOT NULL |AWS S3 혹은 seaweedfs 등의 서버에 저장된 경로, url 자체로 가져올수 있는 permenant 한 경로|
-  | width          | int               |NOT NULL |이미지 너비|
-  | height         | int               |NOT NULL |이미지 높이|
-  | label          | string(varchar)   |NULL     |레이블 정보를 전부 JSON 형태(dict)로 저장: 이미지 별 레이블 / 박스 레이블 / 박스 별 레이블| 
+  |  컬럼명         | 데이터 타입        | 크기 | 기본 값  | 설명 |
+  |----------------|-------------------|----|---------|-----|
+  | image_data_id  | int               |    |AUTO INCR|이미지 데이터 인덱스|
+  | dataset_id     | int               |    |FK       |어떤 데이터 셋인지 FK|
+  | filename       | string(varchar)   |50  |NOT NULL |import 당시에 해당 파일의 basename 저장| 
+  | image_url      | string(varchar)   |200 |NOT NULL |AWS S3 혹은 seaweedfs 등의 서버에 저장된 경로, url 자체로 가져올수 있는 permenant 한 경로|
+  | width          | int               |    |NOT NULL |이미지 너비|
+  | height         | int               |    |NOT NULL |이미지 높이|
 
 - label_data
-  |  컬럼명         | 데이터 타입        | 기본 값  | 설명 |
-  |----------------|-------------------|---------|-----|
-  | label_data_id  | int               |AUTO INCR|라벨데이터 인덱스|
-  | image_data_id  | int               |FK       |어떤 이미지인지 FK|
-  | label_field_id | int               |FK       |어떤 라벨 필드 인지 FK, 이를 통해 필드의 이름과 유형을 가져올 수 있음|
-  | is_box         | bool              |0        | 0: False, 1: True, 박스 별-박스형 만 1의 값을 가짐|
-  | coord          | string(varchar)   |NULL     |박스 별 - 박스 형 만 해당 값을 가짐|
-  | cls            | int               |NULL     |이미지 별 - 정수 형, 박스 별 - 박스 형, 정수 형 만 해당 값을 가짐|
-  | caption        | string(varchar)   |NULL     |이미지 별- 문자 형, 박스 별 - 문자 형 만 해당 값을 가짐|
+  |  컬럼명         | 데이터 타입        | 크기 | 기본 값  | 설명 |
+  |----------------|-------------------|----|---------|-----|
+  | label_data_id  | int               |    |AUTO INCR|라벨데이터 인덱스|
+  | image_data_id  | int               |    |FK       |어떤 이미지인지 FK|
+  | label_field_id | int               |    |FK       |어떤 라벨 필드 인지 FK, 이를 통해 필드의 이름과 유형을 가져올 수 있음|
+  | is_box         | bool              |    |0        | 0: False, 1: True, 박스 별-박스형 만 1의 값을 가짐|
+  | coord          | string(varchar)   | 40 |NULL     |박스 별 - 박스 형 만 해당 값을 가짐|
+  | cls            | int               |    |NULL     |이미지 별 - 정수 형, 박스 별 - 박스 형, 정수 형 만 해당 값을 가짐|
+  | caption        | string(varchar)   |500 |NULL     |이미지 별- 문자 형, 박스 별 - 문자 형 만 해당 값을 가짐|
  
 - 라벨 예시 
   ```
