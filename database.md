@@ -7,7 +7,7 @@
   - Alias 와 동일하게 작성하되 8자리를 넘기지 않는다.
     - `ex: BANKDB, AIDS`
 - 테이블
-  - 테이블 명은 대문자로 작성
+  - 테이블 명은 소문자로 작성
   - 최대 3단어까지의 조합으로 구성
   - 단어와 단어 사이에는 '_'(언더스코어)를 사용
   - 한 단어는 최대 8자리까지 사용
@@ -37,7 +37,7 @@
 
 ## Components
 - DATABASE NAME: ANNODATA
-- DATASET
+- dataset
   | 컬럼명      | 데이터 타입        | 기본 값  | 설명 |
   |------------|-------------------|---------|-----|
   | dataset_id | int               |AUTO INCR|데이터셋 PK|
@@ -45,7 +45,7 @@
   | data_type  | int               |0        |0: 이미지 데이터, 1: 통계 데이터(비 이미지)|
   | data_desc  | string(varchar)   |NULL     |데이터 셋 설명|
 
-- LABEL_FIELD
+- label_field
   |  컬럼명         | 데이터 타입        | 기본 값  | 설명 |
   |----------------|-------------------|---------|-----|
   | data_label_id  | int               |AUTO INCR|라벨 필드 PK| 
@@ -56,7 +56,7 @@
   | duplicatable   | bool              |0        |라벨을 중복으로 가질 수 있는 여부 0: False, 1: True, type이 1이면 무조건 불가(0)|
   | detail         | string(varchar)   |NOT NULL |박스형, 정수형에 대한 클래스 정보가 적힘. 예시: `{0:person, 1:dog, 2:cat}`|
 
-- IMAGE_DATA
+- image_data
   |  컬럼명         | 데이터 타입        | 기본 값  | 설명 |
   |----------------|-------------------|---------|-----|
   | image_data_id  | int               |AUTO INCR|이미지 데이터 인덱스|
@@ -67,7 +67,7 @@
   | height         | int               |NOT NULL |이미지 높이|
   | label          | string(varchar)   |NULL     |레이블 정보를 전부 JSON 형태(dict)로 저장: 이미지 별 레이블 / 박스 레이블 / 박스 별 레이블| 
 
-- LABEL_DATA
+- label_data
   |  컬럼명         | 데이터 타입        | 기본 값  | 설명 |
   |----------------|-------------------|---------|-----|
   | label_data_id  | int               |AUTO INCR|라벨데이터 인덱스|
