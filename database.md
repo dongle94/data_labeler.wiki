@@ -53,7 +53,7 @@
   | dataset_id     | int               |    |FK       |어떤 데이터 셋인지 FK|
   | subject        | tinyint           |    |0        |0: 박스 별, 1: 이미지 별| 
   | type           | tinyint           |    |0        |0: 박스형(Object-detection), 1:문자형(String-Caption) 2: 정수형(classification)|
-  | duplicatable   | bool              |    |0        |라벨을 중복으로 가질 수 있는 여부 0: False, 1: True, type이 1이면 무조건 불가(0)|
+  | duplicatable   | bool(tinyint(1)   |    |0        |라벨을 중복으로 가질 수 있는 여부 0: False, 1: True, type이 1이면 무조건 불가(0)|
   | detail         | string(varchar)   |400 |NOT NULL |박스형, 정수형에 대한 클래스 정보가 적힘. 예시: `{0:person, 1:dog, 2:cat}`|
 
 - image_data
@@ -72,7 +72,7 @@
   | label_data_id  | int               |    |AUTO INCR|라벨데이터 인덱스|
   | image_data_id  | int               |    |FK       |어떤 이미지인지 FK|
   | label_field_id | int               |    |FK       |어떤 라벨 필드 인지 FK, 이를 통해 필드의 이름과 유형을 가져올 수 있음|
-  | is_box         | bool              |    |0        | 0: False, 1: True, 박스 별-박스형 만 1의 값을 가짐|
+  | is_box         | bool(tinyint(1)   |    |0        | 0: False, 1: True, 박스 별-박스형 만 1의 값을 가짐|
   | coord          | string(varchar)   | 40 |NULL     |박스 별 - 박스 형 만 해당 값을 가짐|
   | cls            | tinyint           |    |NULL     |이미지 별 - 정수 형, 박스 별 - 박스 형, 정수 형 만 해당 값을 가짐|
   | caption        | string(varchar)   |500 |NULL     |이미지 별- 문자 형, 박스 별 - 문자 형 만 해당 값을 가짐|
