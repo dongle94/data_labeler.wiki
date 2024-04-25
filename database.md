@@ -54,7 +54,7 @@
   | subject        | tinyint           |    |0        |0: 박스 별, 1: 이미지 별| 
   | type           | tinyint           |    |0        |0: 박스형(Object-detection), 1:문자형(String-Caption) 2: 정수형(classification)|
   | duplicatable   | bool(tinyint(1)   |    |0        |라벨을 중복으로 가질 수 있는 여부 0: False, 1: True, type이 1이면 무조건 불가(0)|
-  | detail         | string(varchar)   |400 |NOT NULL |박스형, 정수형에 대한 클래스 정보가 적힘. 예시: `{0:person, 1:dog, 2:cat}`|
+  | detail         | string(varchar)   |400 |NULL     |박스형, 정수형에 대한 클래스 정보가 적힘. 예시: `{0:person, 1:dog, 2:cat}`, 문자형은 없음|
 
 - image_data
   |  컬럼명         | 데이터 타입        | 크기 | 기본 값  | 설명 |
