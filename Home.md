@@ -3,4 +3,4 @@ Welcome to the data_labeler wiki!
 ### Contents
 - [DATABASE](./database)
 - [UI](./ui)
-- [Function list](./function)
+- [Function list](./Function-Lists)
