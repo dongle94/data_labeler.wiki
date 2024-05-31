@@ -72,6 +72,7 @@
   | label_data_id  | int               |    |AUTO INCR|라벨데이터 인덱스|
   | image_data_id  | int               |    |FK       |어떤 이미지인지 FK|
   | label_field_id | int               |    |FK       |어떤 라벨 필드 인지 FK, 이를 통해 필드의 이름과 유형을 가져올 수 있음|
+  | ref_box_id     | int               |    |NULL     |박스 별 - 문자형, 정수형이 참조하는 박스 라벨 아이디 | 
   | is_box         | bool(tinyint(1)   |    |0        | 0: False, 1: True, 박스 별-박스형 만 1의 값을 가짐|
   | coord          | string(varchar)   |100 |NULL     |박스 별 - 박스 형 만 해당 값을 가짐|
   | cls            | tinyint           |    |NULL     |이미지 별 - 정수 형, 박스 별 - 박스 형, 정수 형 만 해당 값을 가짐|
