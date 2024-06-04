@@ -49,7 +49,7 @@
   |  컬럼명         | 데이터 타입        | 크기 | 기본 값  | 설명 |
   |----------------|-------------------|----|---------|-----|
   | data_label_id  | int               |    |AUTO INCR|라벨 필드 PK| 
-  | name           | string(varchar)   |50  |NOT NULL |라벨 필드 이름|
+  | name           | string(varchar)   |50  |NULL     |라벨 필드 이름|
   | dataset_id     | int               |    |FK       |어떤 데이터 셋인지 FK|
   | subject        | tinyint           |    |0        |0: 박스 별, 1: 이미지 별| 
   | type           | tinyint           |    |0        |0: 박스형(Object-detection), 1:문자형(String-Caption) 2: 정수형(classification)|
