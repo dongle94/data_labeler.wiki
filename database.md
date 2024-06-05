@@ -62,6 +62,7 @@
   | image_data_id  | int               |    |AUTO INCR|이미지 데이터 인덱스|
   | dataset_id     | int               |    |FK       |어떤 데이터 셋인지 FK|
   | filename       | string(varchar)   |50  |NOT NULL |import 당시에 해당 파일의 basename 저장| 
+  | image_fid      | string(varchar)   |20  |NOT NULL |seaweedfs의 fid 기입| 
   | image_url      | string(varchar)   |200 |NOT NULL |AWS S3 혹은 seaweedfs 등의 서버에 저장된 경로, url 자체로 가져올수 있는 permenant 한 경로|
   | width          | int               |    |NOT NULL |이미지 너비|
   | height         | int               |    |NOT NULL |이미지 높이|
